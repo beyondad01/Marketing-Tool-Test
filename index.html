@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Campaign Estimator</title>
+    <meta name="description" content="A simple, premium tool to estimate Meta Ads campaign results based on budget, CPM, CTR, and conversion rate.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <main class="container">
+        <div class="glass-panel">
+            <header>
+                <h1>Meta Results Estimator</h1>
+                <p>Instantly project your daily campaign performance</p>
+            </header>
+            
+            <div class="calculator-grid">
+                <section class="inputs-section">
+                    <div class="section-header">
+                        <h2>Campaign Inputs</h2>
+                        <div class="actions">
+                            <select id="currency" class="currency-dropdown" aria-label="Select Currency">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="ILS">ILS (₪)</option>
+                            </select>
+                            <button id="reset-btn" class="reset-btn" aria-label="Reset Inputs">Reset</button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="budget">Daily Budget</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">$</span>
+                            <input type="number" id="budget" min="0" step="1" value="100" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cpm">CPM (Cost per 1,000 Impressions)</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">$</span>
+                            <input type="number" id="cpm" min="0.01" step="0.5" value="15" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ctr">CTR (Link Click-Through Rate)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="ctr" min="0.01" step="0.1" value="1.5" placeholder="0">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cvr">Conversion Rate (Clicks to Leads)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="cvr" min="0.01" step="0.1" value="3.0" placeholder="0">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="outputs-section">
+                    <h2>Estimated Daily Impact</h2>
+                    
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <span class="result-label">Impressions</span>
+                            <span class="result-value" id="out-impressions">0</span>
+                        </div>
+                        
+                        <div class="result-card">
+                            <span class="result-label">Link Clicks</span>
+                            <span class="result-value" id="out-clicks">0</span>
+                        </div>
+                        
+                        <div class="result-card highlight">
+                            <span class="result-label">Leads</span>
+                            <span class="result-value" id="out-conversions">0</span>
+                        </div>
+                        
+                        <div class="result-card highlight-cpl">
+                            <span class="result-label">Est. Cost per Lead (CPL)</span>
+                            <span class="result-value" id="out-cpl">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <p class="disclaimer-note">* Estimates based on inputs. Actual results may vary depending on auction dynamics and creative performance.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>
